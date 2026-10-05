@@ -46,6 +46,11 @@ seeing each other's transactions.
   [supabase/README.md](supabase/README.md).
 - **Light & dark themes, English & 简体中文:** both chosen in Settings, both persisted.
 - **Share-to-Scandy:** a receipt image shared from any Android app opens straight in the transaction form.
+- **Home-screen widgets (Android):** a small and a medium "Safe to spend"
+  widget, with a Scan button and an eye that hides the amounts. The app
+  writes their contents each time it loads (`home_widget_sync.dart`), and
+  the widget never touches the network, so it says when it was last
+  updated and asks to be opened once its month is over.
 
 ---
 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../l10n/l10n.dart';
+import '../../services/home_widget_sync.dart';
 import '../../state/app_state.dart';
 import '../../state/locale_controller.dart';
 import '../../state/theme_controller.dart';
@@ -28,6 +29,22 @@ class SettingsDesktop extends StatelessWidget {
         ),
         const SizedBox(height: desktopGap),
         const _AppearancePanel(),
+        // A tablet wide enough for this layout is still an Android phone
+        // as far as home-screen widgets go.
+        if (HomeWidgetSync.isSupported) ...[
+          const SizedBox(height: desktopGap),
+          DesktopPanel(
+            title: l.homeScreenWidget,
+            child: _SettingRow(
+              title: l.widgetHideAmounts,
+              subtitle: l.widgetHideAmountsSubtitle,
+              control: const Align(
+                alignment: Alignment.centerRight,
+                child: HideWidgetAmountsSwitch(),
+              ),
+            ),
+          ),
+        ],
         const SizedBox(height: desktopGap),
         const _CategoriesPanel(),
         const SizedBox(height: desktopGap),

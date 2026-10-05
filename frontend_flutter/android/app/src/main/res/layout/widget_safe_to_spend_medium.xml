@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Medium "This month" widget (4x2): the app's Safe to spend card, cut down
+     to fit. A 4x2 cell is only about 150dp tall on many launchers, so there is
+     no footer: when it was last updated sits in the header, and Scan sits
+     beside the amount. Same view ids as the small layout. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_background"
+    android:orientation="vertical"
+    android:paddingStart="16dp"
+    android:paddingTop="10dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="12dp">
+
+    <LinearLayout
+        android:id="@+id/widget_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/widget_eyebrow"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.06"
+            android:maxLines="1"
+            android:text="@string/widget_preview_eyebrow"
+            android:textColor="@color/widget_text_secondary"
+            android:textSize="10sp" />
+
+        <TextView
+            android:id="@+id/widget_updated"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:maxLines="1"
+            android:text="@string/widget_preview_updated"
+            android:textColor="@color/widget_text_secondary"
+            android:textSize="10sp" />
+
+        <ImageView
+            android:id="@+id/widget_eye"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="-4dp"
+            android:contentDescription="@string/widget_hide_amounts"
+            android:padding="4dp"
+            android:src="@drawable/ic_widget_visible" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/widget_safe"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_weight="1"
+            android:autoSizeMaxTextSize="26sp"
+            android:autoSizeMinTextSize="16sp"
+            android:autoSizeTextType="uniform"
+            android:fontFamily="sans-serif"
+            android:gravity="center_vertical"
+            android:maxLines="1"
+            android:text="@string/widget_preview_safe"
+            android:textColor="@color/widget_accent"
+            android:textStyle="bold" />
+
+        <!-- In place of the amount once there is none to show. -->
+        <TextView
+            android:id="@+id/widget_message"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="3"
+            android:paddingTop="4dp"
+            android:textColor="@color/widget_text_primary"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/widget_scan"
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/widget_scan_button"
+            android:contentDescription="@string/widget_scan"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="11dp"
+            android:paddingEnd="13dp">
+
+            <ImageView
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_widget_scan" />
+
+            <TextView
+                android:id="@+id/widget_scan_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:fontFamily="sans-serif-medium"
+                android:maxLines="1"
+                android:text="@string/widget_scan"
+                android:textColor="@color/widget_on_accent"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/widget_figures"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/widget_per_day"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="@string/widget_preview_per_day"
+            android:textColor="@color/widget_text_secondary"
+            android:textSize="12sp" />
+
+        <FrameLayout
+            android:id="@+id/widget_bar"
+            android:layout_width="match_parent"
+            android:layout_height="6dp"
+            android:layout_marginTop="7dp">
+
+            <ProgressBar
+                android:id="@+id/widget_bar_committed"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:max="1000"
+                android:progress="656"
+                android:progressDrawable="@drawable/widget_bar_committed" />
+
+            <ProgressBar
+                android:id="@+id/widget_bar_spent"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:max="1000"
+                android:progress="601"
+                android:progressDrawable="@drawable/widget_bar_spent" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="7dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/widget_label_in"
+                    style="@style/WidgetStatLabel"
+                    android:text="@string/widget_preview_label_in" />
+
+                <TextView
+                    android:id="@+id/widget_in"
+                    style="@style/WidgetStatValue"
+                    android:text="@string/widget_preview_in"
+                    android:textColor="@color/widget_positive" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/widget_label_spent"
+                    style="@style/WidgetStatLabel"
+                    android:text="@string/widget_preview_label_spent" />
+
+                <TextView
+                    android:id="@+id/widget_spent"
+                    style="@style/WidgetStatValue"
+                    android:text="@string/widget_preview_spent"
+                    android:textColor="@color/widget_negative" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/widget_label_due"
+                    style="@style/WidgetStatLabel"
+                    android:text="@string/widget_preview_label_due" />
+
+                <TextView
+                    android:id="@+id/widget_due"
+                    style="@style/WidgetStatValue"
+                    android:text="@string/widget_preview_due"
+                    android:textColor="@color/widget_text_primary" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.15"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/widget_label_balance"
+                    style="@style/WidgetStatLabel"
+                    android:text="@string/widget_preview_balance_label" />
+
+                <TextView
+                    android:id="@+id/widget_balance"
+                    style="@style/WidgetStatValue"
+                    android:text="@string/widget_preview_balance"
+                    android:textColor="@color/widget_text_primary" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

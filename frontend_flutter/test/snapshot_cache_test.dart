@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:scandy/models/account.dart';
 import 'package:scandy/models/subscription.dart';
 import 'package:scandy/models/transaction.dart';
+import 'package:scandy/services/home_widget_sync.dart';
 import 'package:scandy/services/scandy_repository.dart';
 import 'package:scandy/services/snapshot_cache.dart';
 import 'package:scandy/state/app_state.dart';
@@ -85,6 +86,17 @@ class _Repo implements ScandyRepository {
   @override
   dynamic noSuchMethod(Invocation invocation) =>
       throw UnsupportedError('read-only fixture: ${invocation.memberName}');
+}
+
+class _HomeWidget implements HomeWidgetSync {
+  int clears = 0;
+
+  @override
+  Future<void> clear() async => clears++;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) =>
+      throw UnsupportedError('not used here: ${invocation.memberName}');
 }
 
 void main() {
@@ -234,6 +246,44 @@ void main() {
 
       expect(state.hasData, isFalse);
       expect(await cache.read('u1'), isNull);
+    });
+
+    test('signing out empties the home-screen widget too', () async {
+      final widget = _HomeWidget();
+      final state = AppState(_Repo(), homeWidget: widget);
+      await state.start('u1');
+
+      state.clear();
+
+      expect(widget.clears, 1);
+    });
+
+    test('only an answer from the server counts as synced', () async {
+      final cache = SnapshotCache();
+      await cache.write(
+        'u1',
+        Snapshot(
+          transactions: [_tx('disk')],
+          accounts: const [_bank],
+          subscriptions: const [],
+          categories: const {},
+        ),
+      );
+      final repo = _Repo()..gate = Completer();
+      final state = AppState(repo, cache: cache);
+
+      final started = state.start('u1');
+      await Future<void>.delayed(Duration.zero);
+      // A cached ledger on screen, but nothing to stamp "Updated" with yet.
+      expect(state.hasData, isTrue);
+      expect(state.syncedAt, isNull);
+
+      repo.gate!.complete();
+      await started;
+      expect(state.syncedAt, isNotNull);
+
+      state.clear();
+      expect(state.syncedAt, isNull);
     });
 
     test('a load that lands after sign-out is dropped', () async {

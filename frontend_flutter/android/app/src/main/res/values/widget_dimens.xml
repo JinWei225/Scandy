@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The card radius in the app. Android 12 and later round every widget
+         to the launcher's own radius instead; see values-v31. -->
+    <dimen name="widget_radius">20dp</dimen>
+</resources>

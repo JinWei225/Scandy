@@ -66,6 +66,34 @@
                 <data android:scheme="com.jinwei.scandy" android:host="login-callback"/>
             </intent-filter>
         </activity>
+
+        <!-- Home-screen widgets, small and medium. Not exported to anyone but
+             the system: APPWIDGET_UPDATE is a protected broadcast, and the eye
+             on the widget reaches its own provider by class name. See
+             widget/SafeToSpendWidget.kt and lib/services/home_widget_sync.dart. -->
+        <receiver
+            android:name=".widget.SafeToSpendSmallWidget"
+            android:exported="false"
+            android:label="@string/widget_small_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_safe_to_spend_small_info"/>
+        </receiver>
+        <receiver
+            android:name=".widget.SafeToSpendMediumWidget"
+            android:exported="false"
+            android:label="@string/widget_medium_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_safe_to_spend_medium_info"/>
+        </receiver>
+
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

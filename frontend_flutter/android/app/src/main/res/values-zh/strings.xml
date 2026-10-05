@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_small_label">可支配余额</string>
+    <string name="widget_small_description">本月还能花多少，以及每天可花多少</string>
+    <string name="widget_medium_label">本月概况</string>
+    <string name="widget_medium_description">可支配余额，以及本月的收入、支出和待扣</string>
+    <string name="widget_signed_out">登录 Scandy 查看本月概况</string>
+    <string name="widget_scan">扫描</string>
+    <string name="widget_hide_amounts">隐藏金额</string>
+    <string name="widget_show_amounts">显示金额</string>
+    <string name="widget_preview_eyebrow">可支配余额 · 9月</string>
+    <string name="widget_preview_per_day">每天 RM 69.45 · 还剩 24 天</string>
+    <string name="widget_preview_label_in">收入</string>
+    <string name="widget_preview_label_spent">支出</string>
+    <string name="widget_preview_label_due">待扣</string>
+    <string name="widget_preview_balance_label">余额</string>
+    <string name="widget_preview_updated">更新于 9月6日 14:22</string>
+</resources>

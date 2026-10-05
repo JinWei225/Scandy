@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../l10n/l10n.dart';
+import '../../services/home_widget_sync.dart';
 import '../../state/app_state.dart';
 import '../../state/locale_controller.dart';
 import '../../state/theme_controller.dart';
@@ -37,6 +38,10 @@ class SettingsScreen extends StatelessWidget {
         ScreenHeader(title: context.l.settings),
         const SizedBox(height: 16),
         const _AppearanceSection(),
+        if (HomeWidgetSync.isSupported) ...[
+          const SizedBox(height: 16),
+          const _HomeWidgetSection(),
+        ],
         const SizedBox(height: 16),
         const _CategoriesSection(),
         const SizedBox(height: 16),
@@ -140,6 +145,109 @@ class _AppearanceSection extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _HomeWidgetSection extends StatelessWidget {
+  const _HomeWidgetSection();
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.scandy;
+    final l = context.l;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        GroupLabel(l.homeScreenWidget),
+        const SizedBox(height: 9),
+        ScandyCard(
+          radius: ScandyRadius.list,
+          padding: const EdgeInsets.fromLTRB(16, 14, 10, 14),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(l.widgetHideAmounts,
+                        style: ScandyText.rowTitleLarge
+                            .copyWith(color: c.textPrimary)),
+                    const SizedBox(height: 3),
+                    Text(l.widgetHideAmountsSubtitle,
+                        style: ScandyText.sheetItemSubtitle
+                            .copyWith(color: c.textSecondary)),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 12),
+              const HideWidgetAmountsSwitch(),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Whether the home-screen widget shows figures or ••••.
+///
+/// The setting lives with the widget, not the app: the eye on the widget
+/// flips the same value without Scandy running. So there is no controller to
+/// watch; the switch reads it when it appears and again whenever the app
+/// comes back to the foreground, which is the only way the eye can have been
+/// tapped in the meantime.
+class HideWidgetAmountsSwitch extends StatefulWidget {
+  const HideWidgetAmountsSwitch({super.key, this.sync = const HomeWidgetSync()});
+
+  final HomeWidgetSync sync;
+
+  @override
+  State<HideWidgetAmountsSwitch> createState() =>
+      _HideWidgetAmountsSwitchState();
+}
+
+class _HideWidgetAmountsSwitchState extends State<HideWidgetAmountsSwitch>
+    with WidgetsBindingObserver {
+  bool _hidden = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _read();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _read();
+  }
+
+  Future<void> _read() async {
+    final hidden = await widget.sync.hideAmounts();
+    if (mounted && hidden != _hidden) setState(() => _hidden = hidden);
+  }
+
+  void _set(bool hidden) {
+    setState(() => _hidden = hidden);
+    widget.sync.setHideAmounts(hidden);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.scandy;
+    return Switch(
+      value: _hidden,
+      onChanged: _set,
+      activeTrackColor: c.accent,
+      activeThumbColor: c.onAccent,
     );
   }
 }

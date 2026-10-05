@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ScandyColors.dark. See values/widget_colors.xml. -->
+<resources>
+    <color name="widget_surface">#FF1E1B19</color>
+    <color name="widget_border">#FF2E2A26</color>
+    <color name="widget_text_primary">#FFF0EBE5</color>
+    <color name="widget_text_secondary">#FF9A918A</color>
+    <color name="widget_accent">#FFFF7A1A</color>
+    <color name="widget_on_accent">#FF241505</color>
+    <color name="widget_positive">#FF34D399</color>
+    <color name="widget_negative">#FFFF8B72</color>
+    <color name="widget_track">#FF2E2A26</color>
+    <color name="widget_track_recurring">#FF8A4A18</color>
+</resources>

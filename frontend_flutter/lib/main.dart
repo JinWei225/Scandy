@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'l10n/l10n.dart';
+import 'services/home_widget_sync.dart';
 import 'services/scandy_repository.dart';
 import 'services/share_intent_service.dart';
 import 'services/snapshot_cache.dart';
@@ -69,8 +70,11 @@ class ScandyApp extends StatelessWidget {
         ChangeNotifierProvider.value(value: theme),
         ChangeNotifierProvider.value(value: locale),
         ChangeNotifierProvider(
-          create: (_) =>
-              AppState(SupabaseRepository(), cache: SnapshotCache()),
+          create: (_) => AppState(
+            SupabaseRepository(),
+            cache: SnapshotCache(),
+            homeWidget: const HomeWidgetSync(),
+          ),
         ),
       ],
       child: Consumer2<ThemeController, LocaleController>(

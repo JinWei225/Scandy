@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Small "Safe to spend" widget (2x2). Shares its view ids with the medium
+     one so SafeToSpendWidget.kt can fill either; the views the small one
+     leaves out are simply not found. The text here is the picker preview. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_background"
+    android:orientation="vertical"
+    android:padding="14dp">
+
+    <LinearLayout
+        android:id="@+id/widget_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <!-- Shrinks rather than ellipsizes: cut at the end, the part lost
+             is the month, which is the point of the line. -->
+        <TextView
+            android:id="@+id/widget_eyebrow"
+            android:layout_width="0dp"
+            android:layout_height="16dp"
+            android:layout_weight="1"
+            android:autoSizeMaxTextSize="10sp"
+            android:autoSizeMinTextSize="7sp"
+            android:autoSizeStepGranularity="0.5sp"
+            android:autoSizeTextType="uniform"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center_vertical"
+            android:letterSpacing="0.04"
+            android:maxLines="1"
+            android:text="@string/widget_preview_eyebrow"
+            android:textColor="@color/widget_text_secondary" />
+
+        <ImageView
+            android:id="@+id/widget_eye"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginEnd="-6dp"
+            android:contentDescription="@string/widget_hide_amounts"
+            android:padding="5dp"
+            android:src="@drawable/ic_widget_visible" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/widget_figures"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/widget_safe"
+            android:layout_width="match_parent"
+            android:layout_height="32dp"
+            android:autoSizeMaxTextSize="24sp"
+            android:autoSizeMinTextSize="14sp"
+            android:autoSizeTextType="uniform"
+            android:fontFamily="sans-serif"
+            android:gravity="center_vertical"
+            android:maxLines="1"
+            android:text="@string/widget_preview_safe"
+            android:textColor="@color/widget_accent"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/widget_per_day"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:text="@string/widget_preview_per_day"
+            android:textColor="@color/widget_text_secondary"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/widget_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:ellipsize="end"
+        android:maxLines="4"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="13sp"
+        android:visibility="gone" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="bottom"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/widget_updated"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:text="@string/widget_preview_updated"
+            android:textColor="@color/widget_text_secondary"
+            android:textSize="10sp" />
+
+        <ImageView
+            android:id="@+id/widget_scan"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="@drawable/widget_scan_button"
+            android:contentDescription="@string/widget_scan"
+            android:padding="9dp"
+            android:src="@drawable/ic_widget_scan" />
+    </LinearLayout>
+</LinearLayout>

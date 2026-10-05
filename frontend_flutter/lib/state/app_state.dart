@@ -6,6 +6,7 @@ import '../models/account.dart';
 import '../models/month_summary.dart';
 import '../models/subscription.dart';
 import '../models/transaction.dart';
+import '../services/home_widget_sync.dart';
 import '../services/scandy_repository.dart';
 import '../services/snapshot_cache.dart';
 
@@ -17,12 +18,17 @@ enum LoadStatus { idle, loading, ready, failed }
 /// same property without the implicit global.
 class AppState extends ChangeNotifier {
   /// Without a [cache] every launch starts from the network, which is what
-  /// tests want and what the app used to do.
-  // ignore: prefer_initializing_formals
-  AppState(this._repo, {SnapshotCache? cache}) : _cache = cache;
+  /// tests want and what the app used to do. [homeWidget] is only here to be
+  /// emptied on sign-out; HomeWidgetBridge is what fills it.
+  AppState(this._repo, {SnapshotCache? cache, HomeWidgetSync? homeWidget})
+      // ignore: prefer_initializing_formals
+      : _cache = cache,
+        // ignore: prefer_initializing_formals
+        _homeWidget = homeWidget;
 
   final ScandyRepository _repo;
   final SnapshotCache? _cache;
+  final HomeWidgetSync? _homeWidget;
 
   /// Whoever [start] was called for. Everything that lands after an await --
   /// a snapshot read, a network response -- checks it is still theirs before
@@ -36,6 +42,7 @@ class AppState extends ChangeNotifier {
 
   LoadStatus _status = LoadStatus.idle;
   String? _error;
+  DateTime? _syncedAt;
 
   /// Recurring charges are caught up once per session, not on every refresh:
   /// the backend's own month arithmetic is idempotent, so repeating it just
@@ -48,6 +55,11 @@ class AppState extends ChangeNotifier {
   Map<String, List<String>> get categories => _categories;
   LoadStatus get status => _status;
   String? get error => _error;
+
+  /// When the server last answered a full load. Null until it has, even with
+  /// a cached snapshot on screen: the cache is only as recent as the load
+  /// that wrote it, and the home-screen widget prints this as "Updated …".
+  DateTime? get syncedAt => _syncedAt;
 
   /// Whether there is a ledger on screen -- possibly a stale one, if the load
   /// that followed it failed. Screens use this to keep showing what they have
@@ -160,6 +172,7 @@ class AppState extends ChangeNotifier {
       _apply(snapshot);
       _status = LoadStatus.ready;
       _error = null;
+      _syncedAt = DateTime.now();
       notifyListeners();
 
       if (user != null) await _cache?.write(user, snapshot);
@@ -237,11 +250,15 @@ class AppState extends ChangeNotifier {
     _categories = const {};
     _status = LoadStatus.idle;
     _error = null;
+    _syncedAt = null;
     _subscriptionsChecked = false;
     notifyListeners();
     // The snapshot on disk goes too: it is the signed-out person's ledger,
     // and a sign-out that leaves it readable on the phone is not a sign-out.
     unawaited(_cache?.clear());
+    // Likewise the figures on the home-screen widget, which anyone holding
+    // the phone can read without opening the app at all.
+    unawaited(_homeWidget?.clear());
   }
 
   Future<void> deleteTransaction(String id) async {

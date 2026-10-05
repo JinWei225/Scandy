@@ -299,5 +299,16 @@
   "nothingInTheseDaysBody": "扩大日期范围，或者记一笔新的。",
   "nothingInThisCategory": "这个分类没有记录",
   "nothingInThisCategoryBody": "这个月记在这里的交易都已移走或删除。",
-  "accountActivity": "账户动态"
+  "accountActivity": "账户动态",
+  "homeScreenWidget": "桌面小组件",
+  "widgetHideAmounts": "隐藏金额",
+  "widgetHideAmountsSubtitle": "所有数字都以 •••• 显示。点小组件上的眼睛图标也能切换。",
+  "widgetShowAmounts": "显示金额",
+  "widgetPerDay": "每天 {amount} · {days}",
+  "widgetLastDay": "本月最后一天",
+  "widgetUpdated": "更新于 {when}",
+  "widgetStale": "打开 Scandy 以刷新",
+  "widgetSignedOut": "登录 Scandy 查看本月概况",
+  "widgetScan": "扫描",
+  "widgetBalance": "余额"
 }

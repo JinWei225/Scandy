@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lower half of the safe-to-spend bar: the track, with spent + still due
+     filled in peach. widget_bar_spent.xml lies on top and covers the spent
+     part in red, so the peach shows only for what is still due — the app's
+     three segments, built from the one ProgressBar call widgets allow. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <shape>
+            <corners android:radius="4dp" />
+            <solid android:color="@color/widget_track" />
+        </shape>
+    </item>
+    <item android:id="@android:id/progress">
+        <clip>
+            <shape>
+                <corners android:radius="4dp" />
+                <solid android:color="@color/widget_track_recurring" />
+            </shape>
+        </clip>
+    </item>
+</layer-list>

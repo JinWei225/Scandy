@@ -10,6 +10,7 @@ import '../../state/app_state.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/tokens.dart';
 import '../shell/app_shell.dart';
+import '../shell/home_widget_bridge.dart';
 import 'reset_password_screen.dart';
 import 'sign_in_screen.dart';
 
@@ -160,7 +161,7 @@ class _SignedInState extends State<_SignedIn> {
 
   @override
   Widget build(BuildContext context) =>
-      AppShell(shareIntent: widget.shareIntent);
+      HomeWidgetBridge(child: AppShell(shareIntent: widget.shareIntent));
 }
 
 /// Shown in place of everything when the build has no Supabase credentials.

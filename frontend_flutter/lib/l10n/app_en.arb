@@ -504,5 +504,33 @@
   "nothingInTheseDaysBody": "Widen the range, or log something new.",
   "nothingInThisCategory": "Nothing in this category",
   "nothingInThisCategoryBody": "Everything filed here this month has been moved or deleted.",
-  "accountActivity": "Activity"
+  "accountActivity": "Activity",
+  "homeScreenWidget": "Home screen widget",
+  "widgetHideAmounts": "Hide amounts",
+  "widgetHideAmountsSubtitle": "Shows •••• in place of every figure. The eye on the widget switches this too.",
+  "widgetShowAmounts": "Show amounts",
+  "widgetPerDay": "{amount} a day · {days}",
+  "@widgetPerDay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetLastDay": "Last day of the month",
+  "widgetUpdated": "Updated {when}",
+  "@widgetUpdated": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetStale": "Open Scandy to refresh",
+  "widgetSignedOut": "Sign in to Scandy to see your month",
+  "widgetScan": "Scan",
+  "widgetBalance": "Balance"
 }

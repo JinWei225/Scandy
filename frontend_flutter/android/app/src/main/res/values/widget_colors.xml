@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home-screen widget's palette: the light values of ScandyColors in
+     lib/theme/tokens.dart. A widget is drawn by the launcher, which follows
+     the phone's dark mode, not the theme chosen inside Scandy, so the dark
+     values live in values-night and switch with the system. -->
+<resources>
+    <color name="widget_surface">#FFFFFFFF</color>
+    <color name="widget_border">#FFE4DED5</color>
+    <color name="widget_text_primary">#FF24201C</color>
+    <color name="widget_text_secondary">#FF7A716A</color>
+    <color name="widget_accent">#FFFF6B00</color>
+    <color name="widget_on_accent">#FFFFFFFF</color>
+    <color name="widget_positive">#FF0F8A5F</color>
+    <color name="widget_negative">#FFC4442C</color>
+    <color name="widget_track">#FFEFE9E1</color>
+    <color name="widget_track_recurring">#FFFFC49B</color>
+</resources>

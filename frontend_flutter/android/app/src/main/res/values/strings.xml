@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only what Android shows before Scandy has had a chance to say anything:
+     the widget picker, and a widget added before the app was ever opened.
+     Everything on a widget after that is written by the app, in the app's
+     language (lib/services/home_widget_sync.dart). -->
+<resources>
+    <string name="widget_small_label">Safe to spend</string>
+    <string name="widget_small_description">What is left to spend this month, and per day</string>
+    <string name="widget_medium_label">This month</string>
+    <string name="widget_medium_description">Safe to spend, with what came in, went out and is still due</string>
+    <string name="widget_signed_out">Sign in to Scandy to see your month</string>
+    <string name="widget_scan">Scan</string>
+    <string name="widget_hide_amounts">Hide amounts</string>
+    <string name="widget_show_amounts">Show amounts</string>
+    <!-- Sample figures for the picker's preview on Android 12 and later,
+         taken from the design's own example month. -->
+    <string name="widget_preview_eyebrow">SAFE TO SPEND · SEP</string>
+    <string name="widget_preview_safe">RM 1,666.70</string>
+    <string name="widget_preview_per_day">RM 69.45 a day · 24 days left</string>
+    <string name="widget_preview_in">4,850.00</string>
+    <string name="widget_preview_spent">2,914.40</string>
+    <string name="widget_preview_due">268.90</string>
+    <string name="widget_preview_label_in">IN</string>
+    <string name="widget_preview_label_spent">SPENT</string>
+    <string name="widget_preview_label_due">DUE</string>
+    <string name="widget_preview_balance_label">BALANCE</string>
+    <string name="widget_preview_balance">8,412.55</string>
+    <string name="widget_preview_updated">Updated 6 Sep 14:22</string>
+</resources>

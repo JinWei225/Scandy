@@ -1,11 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:home_widget/home_widget.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
 import '../../l10n/l10n.dart';
 import '../../services/receipt_scanner.dart';
+import '../../services/home_widget_sync.dart';
 import '../../services/local_scanner.dart';
 import '../../services/share_intent_service.dart';
 import '../../state/app_state.dart';
@@ -57,6 +59,12 @@ class _AppShellState extends State<AppShell>
   DesktopTab _tab = DesktopTab.home;
   bool _sheetOpen = false;
   StreamSubscription<XFile>? _shareSub;
+  StreamSubscription<Uri?>? _widgetSub;
+
+  /// The launch intent outlives this widget: ask for it a second time -- after
+  /// signing out and in again, say -- and it still says "scan". Once per
+  /// process is once per tap.
+  static bool _launchHandled = false;
 
   late final AnimationController _sheetAnim = AnimationController(
     vsync: this,
@@ -76,11 +84,33 @@ class _AppShellState extends State<AppShell>
     _shareSub = widget.shareIntent.images.listen((file) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _scanFile(file));
     });
+
+    // The Scan button on the home-screen widget. A tap while Scandy is
+    // running arrives on the stream; one that started it is the launch intent.
+    if (HomeWidgetSync.isSupported) {
+      _widgetSub = HomeWidget.widgetClicked.listen(_onWidgetTap);
+      if (!_launchHandled) {
+        _launchHandled = true;
+        HomeWidget.initiallyLaunchedFromHomeWidget().then(_onWidgetTap);
+      }
+    }
+  }
+
+  Future<void> _onWidgetTap(Uri? uri) async {
+    if (uri?.host != HomeWidgetSync.scanHost) return;
+    // endOfFrame rather than a post-frame callback: on a cold start the
+    // answer can arrive after the app has gone idle, when no further frame
+    // is coming to run a callback. endOfFrame schedules one.
+    await WidgetsBinding.instance.endOfFrame;
+    if (!mounted) return;
+    if (_sheetOpen) _closeSheet();
+    await _pickAndScan();
   }
 
   @override
   void dispose() {
     _shareSub?.cancel();
+    _widgetSub?.cancel();
     _sheetAnim.dispose();
     super.dispose();
   }
