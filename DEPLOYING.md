@@ -47,6 +47,24 @@ revalidates on every load, but an unchanged file comes back as a 304 rather than
 re-downloading 3 MB. Correctness with the round trip made cheap, instead of
 correctness paid for in bandwidth.
 
+## CanvasKit is served from our own domain
+
+By default Flutter's loader fetches its renderer, CanvasKit, from
+`www.gstatic.com` rather than from the build output. On a network where
+gstatic is unreachable -- and there are such networks where google.com itself
+loads fine -- that fetch hangs, `main()` never runs, and the page is blank
+white with nothing in the console. That is what the web app did on one of our
+own computers while the phone, which never loads CanvasKit, worked.
+
+`--no-web-resources-cdn` makes the loader use the `canvaskit/` directory that
+is already in `build/web`, so the app needs nothing but our own domain to
+start. It is a few MB more from Vercel on a first load, and after that it is
+revalidated like everything else.
+
+Fallback fonts are still fetched from `fonts.gstatic.com` -- the glyphs the
+bundled Plus Jakarta Sans lacks, which includes Chinese. On such a network the
+app starts and works, but text in those scripts may render as boxes.
+
 ## Why the golden tests are not in CI
 
 `matchesGoldenFile` compares actual pixels, and the pixels depend on the whole
@@ -127,7 +145,7 @@ needs it, and it is unrelated to the web domain.
 Rarely needed, but there is no CI dependency in the app itself:
 
     cd frontend_flutter
-    flutter build web --release \
+    flutter build web --release --no-web-resources-cdn \
       --dart-define=SUPABASE_URL=... \
       --dart-define=SUPABASE_ANON_KEY=...
     cd ..

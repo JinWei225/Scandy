@@ -53,7 +53,7 @@ Built with Flutter 3.47 / Dart 3.13. CI pins 3.47.2, and
 
 ```bash
 # Web — output in build/web
-flutter build web --release --pwa-strategy=none \
+flutter build web --release --pwa-strategy=none --no-web-resources-cdn \
   --dart-define=SUPABASE_URL=https://<project-ref>.supabase.co \
   --dart-define=SUPABASE_ANON_KEY=<anon key>
 

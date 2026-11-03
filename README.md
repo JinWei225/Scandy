@@ -138,7 +138,7 @@ flutter run -d <device-id> --dart-define=... --dart-define=...
 
 ```bash
 # Web — output lands in frontend_flutter/build/web
-flutter build web --release --pwa-strategy=none \
+flutter build web --release --pwa-strategy=none --no-web-resources-cdn \
   --dart-define=SUPABASE_URL=https://<project-ref>.supabase.co \
   --dart-define=SUPABASE_ANON_KEY=<anon key>
 

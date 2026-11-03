@@ -78,7 +78,10 @@ jobs:
             echo "'Scandy is not configured' to everyone who opens it."
             exit 1
           fi
-          flutter build web --release \
+          # --no-web-resources-cdn: serve CanvasKit from our own domain rather
+          # than www.gstatic.com. Where gstatic is unreachable the loader waits
+          # on it forever and the page stays blank -- see DEPLOYING.md.
+          flutter build web --release --no-web-resources-cdn \
             --dart-define=SUPABASE_URL="$SUPABASE_URL" \
             --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY"
 
