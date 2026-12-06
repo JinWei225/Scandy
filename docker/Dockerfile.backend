@@ -1,12 +1,13 @@
 # Scandy backend — Flask + Waitress.
-# OCR is delegated to the Ollama service (OCR_BACKEND=ollama); Apple Vision is not
-# installable here, so none of the Apple-only dependencies are present.
+# Receipt scanning is off (OCR_BACKEND=none): it reads text with Apple Vision,
+# which cannot be installed here, so /api/upload answers 503 and transactions are
+# entered manually. None of the Apple-only dependencies are present.
 # Build context is the repository root.
 FROM python:3.13-slim
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
-    OCR_BACKEND=ollama \
+    OCR_BACKEND=none \
     SCANDY_DATA_DIR=/data
 
 WORKDIR /app

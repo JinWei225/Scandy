@@ -1,15 +1,16 @@
 """Pieces shared across OCR backends: the single-scan lock, the error types, and
-the image prompt used by any backend that sends a picture to a vision model.
+the image prompt used to benchmark vision models against the rules.
 
 The 'vision' backend does not use build_system_prompt: it sends OCR text to an
 extraction model with a JSON template instead, and parses the fields itself in
-receipt_text.py. Only the Ollama backend prompts a vision model directly."""
+receipt_text.py. Only backend/bench/compare_pipelines.py prompts a vision model
+directly."""
 import datetime
 import json
 import threading
 
-# Only one scan may run at a time regardless of backend. On MLX this protects the
-# GPU; on Ollama it stops several Waitress threads piling requests onto one model.
+# Only one scan may run at a time: it stops several Waitress threads piling
+# requests onto one OCR engine and one fallback model.
 OCR_LOCK = threading.Lock()
 
 

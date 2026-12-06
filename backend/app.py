@@ -84,8 +84,8 @@ def upload_file():
             # backend that was working fine, when the fix is another photo.
             return jsonify({'error': str(e)}), 400
         except OCRUnavailableError as e:
-            # Setup problem (Ollama down, model not pulled) rather than a bad
-            # image — the message tells the user how to fix it.
+            # Setup problem (scanning off on this server, model not ready)
+            # rather than a bad image — the message tells the user how to fix it.
             return jsonify({'error': str(e)}), 503
         except Exception:
             traceback.print_exc()

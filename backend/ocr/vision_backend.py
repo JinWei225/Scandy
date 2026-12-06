@@ -20,8 +20,8 @@ again after MODEL_IDLE_TIMEOUT.
 
 Numbers and method: backend/bench/compare_pipelines.py.
 
-macOS only, like the MLX backend it replaces; Docker and Linux use the Ollama
-backend. The pyobjc and llama.cpp imports live inside this module so importing
+macOS only, like the MLX backend it replaces; Docker and Linux run with
+OCR_BACKEND=none and no scanning. The pyobjc and llama.cpp imports live inside this module so importing
 the app elsewhere does not fail — see ocr/__init__.py.
 """
 import atexit

@@ -26,7 +26,11 @@ Which engine produces that is chosen by the `OCR_BACKEND` environment variable:
 | `OCR_BACKEND` | Pipeline | Platform |
 | --- | --- | --- |
 | `vision` *(default)* | Apple Vision OCR → deterministic parsing, with NuExtract-1.5-tiny (0.5B, Q4) as a fallback | macOS |
-| `ollama` | Vision model on an Ollama server, reading the image directly | Anywhere (used by Docker) |
+| `none` | No scanning: `/api/upload` answers 503 and transactions are entered manually | Anywhere (used by Docker) |
+
+The `ollama` backend, which sent the photo to a vision model, was removed in favour of the
+rule-based extraction below. That needs Apple Vision's text, which has no container
+equivalent, so an old `OCR_BACKEND=ollama` now starts with scanning off.
 
 ### How the `vision` backend works
 

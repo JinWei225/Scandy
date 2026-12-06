@@ -227,8 +227,9 @@ route, so that the header's settings button works from anywhere.
 
 `backend/`, `docker/`, `deployment/` and `compose.yaml` are the Flask + SQLite +
 nginx stack Scandy ran on before the migration, when it lived on a Mac mini and
-read receipts with Apple Vision or Ollama. They are kept for reference and are
-**not** a way to run Scandy today: the Flutter app has no code path to that API
+read receipts with Apple Vision (Docker, which had used Ollama, now runs with
+scanning off). They are kept for reference and are **not** a way to run Scandy
+today: the Flutter app has no code path to that API
 any more, and neither build passes the Supabase defines, so the web UI they
 produce comes up as "Scandy is not configured".
 

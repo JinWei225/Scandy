@@ -11,7 +11,7 @@ dependencies = [
     "huggingface-hub>=0.34.0",
     "pillow>=12.2.0",
     # Apple's Vision framework does the text recognition. macOS-only, and the
-    # only platform the 'vision' backend runs on — Docker and Linux use Ollama.
+    # only platform the 'vision' backend runs on — Docker and Linux have no scanning.
     "pyobjc-framework-Quartz>=12.0; sys_platform == 'darwin'",
     "pyobjc-framework-Vision>=12.0; sys_platform == 'darwin'",
     "waitress>=3.0.2",
