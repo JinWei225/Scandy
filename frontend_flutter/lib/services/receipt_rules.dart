@@ -268,6 +268,26 @@ const _excludeLabels = [
   'promotion', 'cashback',
 ];
 
+/// A status on a row of its own names the figure directly above it. E-wallet
+/// receipts headline "RM 4.00" with "Paid" underneath and print no "total"
+/// anywhere, so without this the headline is just one more loose value.
+const _paidStatuses = [
+  'paid', 'payment successful', 'payment success', 'transaction successful',
+  'successful', 'payment completed', 'pembayaran berjaya', 'berjaya',
+];
+
+/// Below one of these the screen is advertising: a "Deals near you" carousel
+/// prints its own RM prices, and the largest of them used to beat the real
+/// amount. Only unlabelled values are dropped after the marker, because a
+/// printed receipt can say "10% OFF" on a line above its labelled TOTAL.
+const _adMarkers = [
+  '% off', 'deals near you', 'deals for you', 'buy & win', 'sponsored',
+  'recommended for you', 'you may also like',
+];
+
+bool _isStatusRow(String row) => _paidStatuses
+    .contains(row.trim().toLowerCase().replaceAll(RegExp(r'[!.]+$'), ''));
+
 bool _containsAny(String haystack, List<String> needles) =>
     needles.any(haystack.contains);
 
@@ -291,10 +311,20 @@ String? amountFromText(String ocrText, {bool guarded = true}) {
   final labelled = <int>[];
   final loose = <int>[];
   final rows = ocrText.split('\n');
+  var inAds = false;
 
   for (var index = 0; index < rows.length; index++) {
     final row = rows[index];
     final lowRow = row.toLowerCase();
+    if (_containsAny(lowRow, _adMarkers)) inAds = true;
+
+    // "Paid" alone on a row labels the figure above it — the same pairing as
+    // below, with the label underneath instead of on top.
+    if (_isStatusRow(row) &&
+        index > 0 &&
+        !_containsAny(rows[index - 1].toLowerCase(), _excludeLabels)) {
+      labelled.addAll(_moneyIn(rows[index - 1]));
+    }
 
     // A row that names a total but carries no figure is the label for the row
     // under it — "Payment Amount (MYR)" above a bare "40.00". The row that
@@ -335,7 +365,11 @@ String? amountFromText(String ocrText, {bool guarded = true}) {
       // Exclusion outranks the total label: "Total Savings" says both, and it is
       // emphatically not what the customer paid.
       if (_containsAny(context, _excludeLabels)) continue;
-      (isTotal ? labelled : loose).addAll(values);
+      if (isTotal) {
+        labelled.addAll(values);
+      } else if (!inAds) {
+        loose.addAll(values);
+      }
     }
   }
 

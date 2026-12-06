@@ -88,6 +88,44 @@ FORBIDDEN = re.compile(
 REF_RE = re.compile(r"(?<![\d./:-])[A-Za-z0-9]{8,}(?![\d./:-])")
 
 
+# Cases with no image behind them in the benchmark sets, kept here so a
+# regeneration does not drop them. The text is stored already scrubbed.
+MANUAL_CASES = [
+    # A TNG receipt with a "Deals near you" carousel under it. Its prices carry
+    # RM too, and before the "Paid" and advertising rules the largest of them
+    # (27.80 struck through, or 19.90 when ML Kit skipped that row) won.
+    {
+        "id": "vision/tng-deals-banner",
+        "engine": "vision",
+        "ocr_text": "88\nRM 4.00\nPaid\n44975100\tEXAMPLE MART SDN BHD\n"
+                    "16207730835 Type\tDuitNow\tD DuitNow QR\n"
+                    "DuitNow Ref No.\t32583772650136969\n3545443975825\n"
+                    "Date/Time\t06/12/2026 08:40:04\n"
+                    "eWallet Ref No.\t1686512797007726039\n72939892515026845\n208370729\n"
+                    "Payment Method\teWallet Balance\n"
+                    "Deals near you • Buy & win up to RM20,000!\n"
+                    "ZINGER KFC\t30% OFF\t735117053\nWHIPPED\n"
+                    "11% OFF\t30% OFF\t28% OFF\n"
+                    "KFC Zinger Whipped\tGongCha Oolong Tea\tVivo Aglio Olio&Tea\n"
+                    "RM8.99\tRM9.10\tRM19.90\nRM18.50\tRM13.00\tRM27.80",
+        "expected": {"date": "06/12/2026", "time": "08:40:04", "amount": "4.00"},
+    },
+    # The same screen with the "Paid" row lost, so only the advertising marker
+    # stands between the headline figure and the carousel prices.
+    {
+        "id": "synthetic/tng-deals-banner-no-status",
+        "engine": "synthetic",
+        "ocr_text": "RM 4.00\n44975100\tEXAMPLE MART SDN BHD\n"
+                    "Date/Time\t06/12/2026 08:40:04\n"
+                    "Payment Method\teWallet Balance\n"
+                    "Deals near you • Buy & win up to RM20,000!\n"
+                    "11% OFF\t30% OFF\t28% OFF\n"
+                    "RM8.99\tRM9.10\tRM19.90",
+        "expected": {"date": "06/12/2026", "time": "08:40:04", "amount": "4.00"},
+    },
+]
+
+
 def scrub(text: str) -> str:
     for real in sorted(NAMES, key=len, reverse=True):
         text = text.replace(real, NAMES[real])
@@ -176,6 +214,8 @@ def main() -> int:
             continue
         detections, height = _recognise_text(_downscale(str(image)))
         add("vision-receipt", name, assemble_text(detections, height), truth)
+
+    cases.extend(MANUAL_CASES)
 
     payload = {
         "_comment": [

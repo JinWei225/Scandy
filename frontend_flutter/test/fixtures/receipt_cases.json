@@ -1046,6 +1046,26 @@
     "time": "13:08:11",
     "amount": "10.60"
    }
+  },
+  {
+   "id": "vision/tng-deals-banner",
+   "engine": "vision",
+   "ocr_text": "88\nRM 4.00\nPaid\n44975100\tEXAMPLE MART SDN BHD\n16207730835 Type\tDuitNow\tD DuitNow QR\nDuitNow Ref No.\t32583772650136969\n3545443975825\nDate/Time\t06/12/2026 08:40:04\neWallet Ref No.\t1686512797007726039\n72939892515026845\n208370729\nPayment Method\teWallet Balance\nDeals near you • Buy & win up to RM20,000!\nZINGER KFC\t30% OFF\t735117053\nWHIPPED\n11% OFF\t30% OFF\t28% OFF\nKFC Zinger Whipped\tGongCha Oolong Tea\tVivo Aglio Olio&Tea\nRM8.99\tRM9.10\tRM19.90\nRM18.50\tRM13.00\tRM27.80",
+   "expected": {
+    "date": "06/12/2026",
+    "time": "08:40:04",
+    "amount": "4.00"
+   }
+  },
+  {
+   "id": "synthetic/tng-deals-banner-no-status",
+   "engine": "synthetic",
+   "ocr_text": "RM 4.00\n44975100\tEXAMPLE MART SDN BHD\nDate/Time\t06/12/2026 08:40:04\nPayment Method\teWallet Balance\nDeals near you • Buy & win up to RM20,000!\n11% OFF\t30% OFF\t28% OFF\nRM8.99\tRM9.10\tRM19.90",
+   "expected": {
+    "date": "06/12/2026",
+    "time": "08:40:04",
+    "amount": "4.00"
+   }
   }
  ]
 }

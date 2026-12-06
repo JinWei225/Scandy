@@ -198,6 +198,27 @@ EXCLUDE_LABELS = (
     "promotion", "cashback",
 )
 
+# A status on a row of its own names the figure directly above it. E-wallet
+# receipts headline "RM 4.00" with "Paid" underneath and print no "total"
+# anywhere, so without this the headline is just one more loose value.
+PAID_STATUSES = (
+    "paid", "payment successful", "payment success", "transaction successful",
+    "successful", "payment completed", "pembayaran berjaya", "berjaya",
+)
+
+# Below one of these the screen is advertising: a "Deals near you" carousel
+# prints its own RM prices, and the largest of them used to beat the real
+# amount. Only unlabelled values are dropped after the marker, because a printed
+# receipt can say "10% OFF" on a line above its labelled TOTAL.
+AD_MARKERS = (
+    "% off", "deals near you", "deals for you", "buy & win", "sponsored",
+    "recommended for you", "you may also like",
+)
+
+
+def _is_status_row(line: str) -> bool:
+    return line.strip().lower().rstrip("!.") in PAID_STATUSES
+
 
 def _money_in(text: str) -> list[Decimal]:
     """The money values on a line, as positive Decimals.
@@ -229,7 +250,18 @@ def amount_from_text(ocr_text: str, guarded: bool = True) -> str | None:
     loose: list[Decimal] = []
 
     lines = ocr_text.splitlines()
+    in_ads = False
     for index, line in enumerate(lines):
+        if any(marker in line.lower() for marker in AD_MARKERS):
+            in_ads = True
+
+        # "Paid" alone on a row labels the figure above it — the same pairing as
+        # below, with the label underneath instead of on top.
+        if (_is_status_row(line)
+                and index > 0
+                and not any(l in lines[index - 1].lower() for l in EXCLUDE_LABELS)):
+            labelled.extend(_money_in(lines[index - 1]))
+
         # A row that names a total but carries no figure is a label for the row
         # under it — "Payment Amount (MYR)" above a bare "40.00". The row that
         # supplies the figure has to clear the exclusion list too, or a
@@ -273,7 +305,10 @@ def amount_from_text(ocr_text: str, guarded: bool = True) -> str | None:
             # it is emphatically not what the customer paid.
             if any(label in context for label in EXCLUDE_LABELS):
                 continue
-            (labelled if is_total else loose).extend(values)
+            if is_total:
+                labelled.extend(values)
+            elif not in_ads:
+                loose.extend(values)
 
     pool = labelled or loose
     if not pool:
